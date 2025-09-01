@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Oscillation Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f4f4f9;
+    }
+    .calculator {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 300px;
+      text-align: center;
+    }
+    input {
+      width: 90%;
+      padding: 8px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 6px;
+      background: #007BFF;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h2>Oscillation Calculator</h2>
+    <input type="number" id="n" placeholder="Number of oscillations">
+    <input type="number" id="t" placeholder="Time taken (s)">
+    <button onclick="calculate()">Calculate</button>
+    <div class="result" id="output"></div>
+  </div>
+
+  <script>
+    function calculate() {
+      const n = parseFloat(document.getElementById("n").value);
+      const t = parseFloat(document.getElementById("t").value);
+      const output = document.getElementById("output");
+
+      if (isNaN(n) || isNaN(t) || n <= 0 || t <= 0) {
+        output.innerHTML = "⚠️ Please enter valid positive numbers.";
+        return;
+      }
+
+      const frequency = n / t;
+      const period = t / n;
+
+      output.innerHTML = `
+        Frequency: ${frequency.toFixed(2)} Hz <br>
+        Period: ${period.toFixed(2)} s
+      `;
+    }
+  </script>
+</body>
+</html>
